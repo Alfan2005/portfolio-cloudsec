@@ -1,0 +1,1994 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alfan Mahardhika Yuda Prajakusuma — CloudSecOps, Cybersecurity & Software Engineering</title>
+  <meta name="description" content="Portofolio Monokrom Alfan Mahardhika Yuda Prajakusuma — Mahasiswa S1 Teknik Informatika UNESA, CloudSecOps, Blue Team & Full-Stack Developer." />
+
+  <!-- Google Fonts: Instrument Serif (Editorial Italic), Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            serif: ['Instrument Serif', 'serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#050505',
+            charcoal: '#0e0e0e',
+            charcoalHover: '#151515',
+            hairline: '#242424',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       ULTRA-REFINED MONOCHROME EDITORIAL AESTHETIC (#050505 OBSIDIAN)
+       ========================================================================== */
+    :root {
+      --bg-obsidian: #050505;
+      --surface-charcoal: #0e0e0e;
+      --border-hairline: #242424;
+      --border-strong: #404040;
+      --text-primary: #fafafa;
+      --text-muted: #a3a3a3;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: var(--text-primary);
+      overflow-x: hidden;
+    }
+
+    /* Architectural subtle grid lines */
+    .bg-editorial-grid {
+      background-size: 56px 56px;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    }
+
+    /* Matte charcoal card with crisp 1px hairline border */
+    .mono-card {
+      background-color: var(--surface-charcoal);
+      border: 1px solid var(--border-hairline);
+      transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .mono-card:hover {
+      border-color: var(--border-strong);
+      background-color: #121212;
+    }
+
+    /* Portrait frame subtle architectural lines */
+    .portrait-grid {
+      background-size: 24px 24px;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    }
+
+    /* Smooth view transition */
+    .page-view {
+      animation: pageFadeIn 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes pageFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Custom monochrome scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #050505;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #242424;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #404040;
+    }
+  </style>
+</head>
+
+<body class="bg-editorial-grid antialiased selection:bg-white selection:text-black">
+  <!-- ========================================================================
+       1. FLOATING EDITORIAL NAVBAR (5 SEPARATE PAGES VIA HASH ROUTING)
+       ======================================================================== -->
+  <header class="fixed top-4 inset-x-0 z-40 px-4 sm:px-6">
+    <nav class="max-w-6xl mx-auto rounded-2xl border border-[#242424] bg-[#050505]/90 backdrop-blur-xl px-4 sm:px-6 py-3 flex items-center justify-between">
+      <!-- Desktop Menu Links (Each opens a dedicated page view) -->
+      <div class="hidden lg:flex items-center gap-1 text-xs font-mono">
+        <a href="#home" onclick="navigateTo('home')" data-route="home" class="nav-route-btn px-3.5 py-2 rounded-xl bg-white text-black font-semibold transition-all">
+          01. Beranda
+        </a>
+        <a href="#about" onclick="navigateTo('about')" data-route="about" class="nav-route-btn px-3.5 py-2 rounded-xl text-neutral-400 hover:text-white hover:bg-white/[0.04] transition-all">
+          02. Tentang
+        </a>
+        <a href="#projects" onclick="navigateTo('projects')" data-route="projects" class="nav-route-btn px-3.5 py-2 rounded-xl text-neutral-400 hover:text-white hover:bg-white/[0.04] transition-all">
+          03. Proyek (07)
+        </a>
+        <a href="#certificates" onclick="navigateTo('certificates')" data-route="certificates" class="nav-route-btn px-3.5 py-2 rounded-xl text-neutral-400 hover:text-white hover:bg-white/[0.04] transition-all">
+          04. Sertifikat
+        </a>
+        <a href="#contact" onclick="navigateTo('contact')" data-route="contact" class="nav-route-btn px-3.5 py-2 rounded-xl text-neutral-400 hover:text-white hover:bg-white/[0.04] transition-all">
+          05. Kontak
+        </a>
+      </div>
+
+      <!-- Right Action: Copy Email + Mobile Menu Button -->
+      <div class="flex items-center gap-2 ml-auto lg:ml-0">
+        <button
+          type="button"
+          onclick="copyToClipboard('mahardhikayp86@gmail.com', 'Email disalin: mahardhikayp86@gmail.com')"
+          class="inline-flex items-center gap-2 rounded-xl border border-[#242424] bg-[#0e0e0e] hover:border-white/50 px-3.5 py-2 text-xs font-mono text-neutral-200 hover:text-white transition-all active:scale-95"
+        >
+          <svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span>Salin Email</span>
+        </button>
+
+        <button
+          type="button"
+          id="mobileMenuBtn"
+          aria-label="Toggle Menu"
+          class="lg:hidden p-2 rounded-xl border border-[#242424] bg-[#0e0e0e] text-neutral-300 hover:text-white"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Navigation Dropdown -->
+    <div id="mobileMenu" class="hidden lg:hidden max-w-6xl mx-auto mt-2 rounded-2xl border border-[#242424] bg-[#050505]/95 backdrop-blur-xl p-3">
+      <div class="flex flex-col space-y-1 font-mono text-xs">
+        <a href="#home" onclick="navigateTo('home')" data-route="home" class="mobile-route-btn px-3.5 py-2.5 rounded-xl bg-white text-black font-semibold">01. Beranda</a>
+        <a href="#about" onclick="navigateTo('about')" data-route="about" class="mobile-route-btn px-3.5 py-2.5 rounded-xl text-neutral-300 hover:bg-white/[0.05]">02. Tentang</a>
+        <a href="#projects" onclick="navigateTo('projects')" data-route="projects" class="mobile-route-btn px-3.5 py-2.5 rounded-xl text-neutral-300 hover:bg-white/[0.05]">03. Proyek (07)</a>
+        <a href="#certificates" onclick="navigateTo('certificates')" data-route="certificates" class="mobile-route-btn px-3.5 py-2.5 rounded-xl text-neutral-300 hover:bg-white/[0.05]">04. Sertifikat</a>
+        <a href="#contact" onclick="navigateTo('contact')" data-route="contact" class="mobile-route-btn px-3.5 py-2.5 rounded-xl text-neutral-300 hover:bg-white/[0.05]">05. Kontak</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       PAGE 1: #home (BERANDA)
+       ======================================================================== -->
+  <section id="view-home" class="page-view max-w-6xl mx-auto px-4 sm:px-6 pt-32 sm:pt-36 pb-24 space-y-20">
+    <!-- Hero Editorial Split -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      <!-- Left Editorial Column -->
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2.5 rounded-full border border-[#242424] bg-[#0e0e0e] px-3.5 py-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+          <span class="font-mono text-[11px] tracking-widest text-neutral-300 uppercase">
+            CLOUDSECOPS • BLUE TEAM • FULL-STACK ENGINEERING
+          </span>
+        </div>
+
+        <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-[#fafafa] leading-[1.08]">
+          Alfan Mahardhika <br />
+          <span class="font-serif italic font-normal text-neutral-300">Yuda Prajakusuma</span>
+        </h1>
+
+        <p class="text-neutral-400 text-base sm:text-lg leading-relaxed max-w-2xl">
+          Mahasiswa <span class="text-white font-medium">S1 Teknik Informatika Universitas Negeri Surabaya</span> (Semester 5, IPK 3.67/4.00) dengan spesialisasi pada keamanan infrastruktur cloud (<span class="text-white font-medium">Kubernetes &amp; Azure</span>), deteksi ancaman <span class="text-white font-medium">Blue Team / SIEM</span>, serta pengembangan aplikasi web modern.
+        </p>
+
+        <!-- Primary Navigation CTAs -->
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a
+            href="#projects"
+            onclick="navigateTo('projects')"
+            class="inline-flex items-center gap-2.5 rounded-xl bg-white hover:bg-neutral-200 text-black font-semibold text-sm px-5 py-3 transition-all active:scale-95"
+          >
+            <span>Eksplorasi 07 Proyek</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+            </svg>
+          </a>
+
+          <a
+            href="#certificates"
+            onclick="navigateTo('certificates')"
+            class="inline-flex items-center gap-2 rounded-xl border border-[#242424] bg-[#0e0e0e] hover:border-white/50 text-white font-medium text-sm px-5 py-3 transition-all active:scale-95"
+          >
+            <span>Galeri Sertifikat</span>
+          </a>
+
+          <!-- GitHub & LinkedIn Links -->
+          <div class="flex items-center gap-2">
+            <a
+              href="https://github.com/Alfan2005"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub Alfan2005"
+              title="GitHub: github.com/Alfan2005"
+              class="p-3 rounded-xl border border-[#242424] bg-[#0e0e0e] hover:border-white/50 text-neutral-300 hover:text-white transition-all"
+            >
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
+              </svg>
+            </a>
+
+            <a
+              href="https://www.linkedin.com/in/alfan-mahardhika-yud-a-p-46a9b9350"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn Alfan Mahardhika"
+              title="LinkedIn Profile"
+              class="p-3 rounded-xl border border-[#242424] bg-[#0e0e0e] hover:border-white/50 text-neutral-300 hover:text-white transition-all"
+            >
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Monochrome Key Metrics Bar -->
+        <div class="grid grid-cols-3 gap-3 pt-4 border-t border-[#242424]">
+          <div>
+            <span class="font-mono text-[11px] text-neutral-500 uppercase">IPK Akademik</span>
+            <p class="font-mono text-lg sm:text-xl font-bold text-white mt-0.5">3.67<span class="text-neutral-500 text-xs">/4.00</span></p>
+          </div>
+          <div>
+            <span class="font-mono text-[11px] text-neutral-500 uppercase">Proyek Teknis</span>
+            <p class="font-mono text-lg sm:text-xl font-bold text-white mt-0.5">07 <span class="text-neutral-500 text-xs">Repos</span></p>
+          </div>
+          <div>
+            <span class="font-mono text-[11px] text-neutral-500 uppercase">Sertifikasi</span>
+            <p class="font-mono text-lg sm:text-xl font-bold text-white mt-0.5">12 <span class="text-neutral-500 text-xs">+ 03 Badges</span></p>
+          </div>
+        </div>
+
+        <!-- Compact Verified Digital Badges Strip (ISC2 Candidate, AWS Cloud Essentials & Fortinet NSE 3) -->
+        <div class="pt-2">
+          <div class="mono-card rounded-2xl p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <!-- Mini Monochrome Badge Emblem -->
+              <div class="w-10 h-10 shrink-0 rounded-xl border border-[#242424] bg-[#050505] flex items-center justify-center">
+                <svg class="w-6 h-6 text-white" viewBox="0 0 64 64" fill="none">
+                  <rect x="8" y="8" width="48" height="48" rx="12" stroke="currentColor" stroke-width="3" stroke-dasharray="90 12 40 12" />
+                  <circle cx="48" cy="16" r="8" fill="#fafafa" />
+                  <text x="48" y="18.5" text-anchor="middle" fill="#050505" font-family="JetBrains Mono, monospace" font-size="6" font-weight="700">ISC2</text>
+                  <text x="32" y="36" text-anchor="middle" fill="#fafafa" font-family="Plus Jakarta Sans, sans-serif" font-size="7.5" font-weight="700">CANDIDATE</text>
+                </svg>
+              </div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="font-mono text-[10px] uppercase tracking-wider text-neutral-400">Verified Digital Badges (03)</span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+                </div>
+                <p class="text-xs sm:text-sm font-semibold text-white">ISC2 Candidate, AWS Cloud Essentials (Credly) &amp; Fortinet NSE 3</p>
+              </div>
+            </div>
+
+            <a
+              href="#certificates"
+              onclick="navigateTo('certificates')"
+              class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#242424] bg-[#050505] hover:border-white/60 px-3.5 py-2 font-mono text-[11px] text-neutral-200 hover:text-white transition-all shrink-0"
+            >
+              <span>Lihat 03 Badge</span>
+              <span>→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Editorial Portrait Frame (Auto-loads assets/profile.jpg when added + Local Photo Preview) -->
+      <div class="lg:col-span-5">
+        <div class="mono-card rounded-3xl p-4 sm:p-5 space-y-4">
+          <div class="aspect-[4/5] w-full rounded-2xl border border-[#242424] bg-[#050505] portrait-grid relative overflow-hidden flex flex-col items-center justify-center text-center p-6">
+            <!-- Architectural Corner Crosshairs -->
+            <span class="pointer-events-none absolute top-3 left-3 w-3 h-3 border-t border-l border-white/40"></span>
+            <span class="pointer-events-none absolute top-3 right-3 w-3 h-3 border-t border-r border-white/40"></span>
+            <span class="pointer-events-none absolute bottom-3 left-3 w-3 h-3 border-b border-l border-white/40"></span>
+            <span class="pointer-events-none absolute bottom-3 right-3 w-3 h-3 border-b border-r border-white/40"></span>
+
+            <!-- Otomatis tampil begitu file assets/profile.jpg ditambahkan -->
+            <img
+              id="profileImagePreview"
+              src="assets/profile.jpg"
+              alt="Foto Profil Alfan Mahardhika Yuda Prajakusuma"
+              onload="this.classList.remove('hidden'); document.getElementById('portraitPlaceholder')?.classList.add('hidden');"
+              onerror="this.classList.add('hidden'); document.getElementById('portraitPlaceholder')?.classList.remove('hidden');"
+              class="hidden absolute inset-0 w-full h-full object-cover grayscale contrast-110"
+            />
+
+            <div id="portraitPlaceholder" class="space-y-3">
+              <div class="w-16 h-16 mx-auto rounded-2xl border border-[#242424] bg-[#0e0e0e] flex items-center justify-center font-serif italic text-3xl text-white">
+                AM
+              </div>
+              <div class="space-y-1">
+                <p class="font-mono text-xs uppercase tracking-widest text-neutral-300">Portrait Slot • 4:5</p>
+                <p class="text-xs text-neutral-500 max-w-[220px] mx-auto">
+                  Foto menyusul — uji tampilan foto Anda secara lokal dalam filter monokrom.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono text-[11px] text-neutral-400">Surabaya, ID</span>
+            <label class="cursor-pointer inline-flex items-center gap-1.5 rounded-xl border border-[#242424] bg-[#050505] hover:border-white/50 px-3 py-1.5 font-mono text-[11px] text-neutral-200 hover:text-white transition-colors">
+              <span>Preview Foto Lokal</span>
+              <input type="file" id="localPhotoInput" accept="image/*" class="hidden" />
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Home Featured Highlights (3 Flagship Projects Preview) -->
+    <div class="space-y-6 pt-6 border-t border-[#242424]">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <p class="font-mono text-xs text-neutral-500 uppercase tracking-widest">// SELECTED HIGHLIGHTS</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">
+            Karya Pilihan <span class="font-serif italic font-normal text-neutral-400">CloudSec &amp; Engineering</span>
+          </h2>
+        </div>
+        <a
+          href="#projects"
+          onclick="navigateTo('projects')"
+          class="font-mono text-xs text-neutral-300 hover:text-white underline underline-offset-4"
+        >
+          Lihat Semua 07 Proyek →
+        </a>
+      </div>
+
+      <div id="homeFeaturedProjectsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- Rendered by JS from PROJECTS_DATA (Top 3 Featured) -->
+      </div>
+    </div>
+
+    <!-- Quick Navigation Directory Cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
+      <button
+        type="button"
+        onclick="navigateTo('about')"
+        class="mono-card rounded-2xl p-6 text-left group flex flex-col justify-between"
+      >
+        <span class="font-mono text-xs text-neutral-500">02 / TENTANG</span>
+        <div class="mt-4 flex items-center justify-between">
+          <span class="text-lg font-bold text-white">Pendidikan &amp; Bootcamp</span>
+          <span class="font-mono text-neutral-400 group-hover:translate-x-1 group-hover:text-white transition-all">→</span>
+        </div>
+      </button>
+
+      <button
+        type="button"
+        onclick="navigateTo('projects')"
+        class="mono-card rounded-2xl p-6 text-left group flex flex-col justify-between"
+      >
+        <span class="font-mono text-xs text-neutral-500">03 / PROYEK</span>
+        <div class="mt-4 flex items-center justify-between">
+          <span class="text-lg font-bold text-white">07 Repositori Teknis</span>
+          <span class="font-mono text-neutral-400 group-hover:translate-x-1 group-hover:text-white transition-all">→</span>
+        </div>
+      </button>
+
+      <button
+        type="button"
+        onclick="navigateTo('certificates')"
+        class="mono-card rounded-2xl p-6 text-left group flex flex-col justify-between"
+      >
+        <span class="font-mono text-xs text-neutral-500">04 / SERTIFIKAT</span>
+        <div class="mt-4 flex items-center justify-between">
+          <span class="text-lg font-bold text-white">Galeri 12 Sertifikat &amp; 03 Badge</span>
+          <span class="font-mono text-neutral-400 group-hover:translate-x-1 group-hover:text-white transition-all">→</span>
+        </div>
+      </button>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       PAGE 2: #about (PENDIDIKAN, BOOTCAMP & KEAHLIAN TEKNIS)
+       ======================================================================== -->
+  <section id="view-about" class="page-view hidden max-w-6xl mx-auto px-4 sm:px-6 pt-32 sm:pt-36 pb-24 space-y-12">
+    <div class="space-y-3 border-b border-[#242424] pb-8">
+      <p class="font-mono text-xs text-neutral-500 uppercase tracking-widest">// 02. PROFILE, EDUCATION &amp; BOOTCAMPS</p>
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
+        Tentang <span class="font-serif italic font-normal text-neutral-300">&amp; Latar Belakang</span>
+      </h1>
+      <p class="text-neutral-400 text-sm sm:text-base max-w-3xl leading-relaxed">
+        Mahasiswa S1 Teknik Informatika yang berfokus pada pertahanan sistem (<span class="text-white font-medium">Blue Team &amp; SOC</span>), keamanan infrastruktur <span class="text-white font-medium">Cloud &amp; Kubernetes</span>, serta rekayasa perangkat lunak modern.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <!-- Pendidikan Formal -->
+      <div class="mono-card rounded-2xl p-6 sm:p-7 space-y-4">
+        <div class="flex items-center justify-between font-mono text-xs text-neutral-400">
+          <span>PENDIDIKAN TINGGI</span>
+          <span class="border border-[#242424] bg-[#050505] px-2.5 py-0.5 rounded-full text-white">2024 – Sekarang</span>
+        </div>
+        <div>
+          <h2 class="text-xl font-bold text-white">Universitas Negeri Surabaya (UNESA)</h2>
+          <p class="text-sm text-neutral-300 mt-1">S1 Teknik Informatika • Fakultas Teknik</p>
+          <p class="font-mono text-xs text-neutral-400 mt-2">Semester 5 • IPK: <span class="text-white font-semibold">3.67 / 4.00</span></p>
+        </div>
+        <p class="text-xs sm:text-sm text-neutral-400 leading-relaxed pt-2 border-t border-[#242424]">
+          Fokus mata kuliah pada Keamanan Jaringan &amp; Informasi, Sistem Operasi, Jaringan Komputer, Pemrograman Web, Basis Data, dan Rekayasa Perangkat Lunak.
+        </p>
+      </div>
+
+      <!-- Pelatihan & Bootcamp Intensif -->
+      <div class="mono-card rounded-2xl p-6 sm:p-7 space-y-4">
+        <div class="flex items-center justify-between font-mono text-xs text-neutral-400">
+          <span>BOOTCAMP INTENSIF</span>
+          <span class="border border-[#242424] bg-[#050505] px-2.5 py-0.5 rounded-full text-white">Cloud &amp; Cyber</span>
+        </div>
+
+        <div class="space-y-4">
+          <div class="rounded-xl border border-[#242424] bg-[#050505] p-4 space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm font-bold text-white">Merdeka Siber — Cybersecurity Bootcamp</h3>
+              <span class="font-mono text-[10px] border border-white/30 px-2 py-0.5 rounded text-white">ON-GOING</span>
+            </div>
+            <p class="text-xs text-neutral-400">Pendalaman analisis kerentanan, pertahanan jaringan, Blue Team operations, dan praktik keamanan aplikasi.</p>
+          </div>
+
+          <div class="rounded-xl border border-[#242424] bg-[#050505] p-4 space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm font-bold text-white">Digital Skola — Cloud Engineer Bootcamp</h3>
+              <span class="font-mono text-[10px] border border-[#242424] px-2 py-0.5 rounded text-neutral-300">EXCELLENT</span>
+            </div>
+            <p class="text-xs text-neutral-400">Lulus dengan predikat <span class="text-white">Excellent</span> (ID: <span class="font-mono text-neutral-300">005/BC/GRD/CE6/X/2026</span>) — arsitektur cloud, kontainerisasi, dan otomasi infrastruktur.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Matriks Keahlian -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div class="mono-card rounded-2xl p-6 space-y-3">
+        <span class="font-mono text-xs text-neutral-500">01 // CLOUD &amp; K8S SECURITY</span>
+        <h3 class="text-lg font-bold text-white">Infrastructure Hardening</h3>
+        <p class="text-xs text-neutral-400 leading-relaxed">
+          Kubernetes Security (CIS Benchmark, PSS, RBAC, Calico NetworkPolicy), Falco eBPF Runtime Detection, Trivy Vulnerability/IaC Scanning, Microsoft Azure Governance (NSG), dan AWS.
+        </p>
+      </div>
+
+      <div class="mono-card rounded-2xl p-6 space-y-3">
+        <span class="font-mono text-xs text-neutral-500">02 // SOC &amp; BLUE TEAM</span>
+        <h3 class="text-lg font-bold text-white">Detection &amp; Incident Response</h3>
+        <p class="text-xs text-neutral-400 leading-relaxed">
+          Mini-SIEM Correlation, Log Normalization, MITRE ATT&amp;CK Mapping, NIST SP 800-61 Incident Response, SHA-256 Forensics, Secret Redaction, dan Alert Triage.
+        </p>
+      </div>
+
+      <div class="mono-card rounded-2xl p-6 space-y-3">
+        <span class="font-mono text-xs text-neutral-500">03 // FULL-STACK &amp; DATA</span>
+        <h3 class="text-lg font-bold text-white">Software Engineering</h3>
+        <p class="text-xs text-neutral-400 leading-relaxed">
+          Python, FastAPI, TypeScript, React, JavaScript, HTML5/CSS3, PostgreSQL, SQLite, Docker, MQTT IoT Telemetry, dan Streamlit Dashboard.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       PAGE 4: #certificates (DIGITAL BADGES 1:1 + VISUAL CERTIFICATES 16:10)
+       ======================================================================== -->
+  <section id="view-certificates" class="page-view hidden max-w-6xl mx-auto px-4 sm:px-6 pt-32 sm:pt-36 pb-24 space-y-14">
+    <!-- Page Header -->
+    <div class="space-y-3 border-b border-[#242424] pb-8">
+      <p class="font-mono text-xs text-neutral-500 uppercase tracking-widest">// 04. DIGITAL BADGES &amp; VERIFIED CREDENTIALS</p>
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
+        Digital Badges <span class="font-serif italic font-normal text-neutral-300">&amp; Galeri Sertifikat</span>
+      </h1>
+      <p class="text-neutral-400 text-sm sm:text-base max-w-3xl leading-relaxed">
+        Menampilkan <span class="text-white font-medium">Digital Badge (1:1)</span> resmi dari Credly / vendor keamanan siber serta arsip <span class="text-white font-medium">Sertifikat Pelatihan &amp; Webinar (16:10)</span> yang terverifikasi.
+      </p>
+    </div>
+
+    <!-- ======================================================================
+         SECTION A: DEDICATED DIGITAL BADGES SHOWCASE (1:1 SQUARE EMBLEMS)
+         ====================================================================== -->
+    <div class="space-y-6">
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">
+          Digital Badges <span class="font-serif italic font-normal text-neutral-300">&amp; Verified Credentials</span>
+        </h2>
+      </div>
+
+      <!-- 1:1 Digital Badges Grid (Rendered via JS from DIGITAL_BADGES_DATA) -->
+      <div id="digitalBadgesGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Rendered dynamically by renderDigitalBadges() -->
+      </div>
+    </div>
+
+    <!-- ======================================================================
+         SECTION B: LANDSCAPE CERTIFICATES GALLERY (16:10 FORMAT)
+         ====================================================================== -->
+    <div class="space-y-6 pt-8 border-t border-[#242424]">
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">
+          Galeri Sertifikat <span class="font-serif italic font-normal text-neutral-300">&amp; Pelatihan</span>
+        </h2>
+      </div>
+
+      <!-- Filter & Search Bar -->
+      <div class="mono-card rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="flex flex-wrap gap-1.5">
+          <button
+            type="button"
+            data-cert-filter="all"
+            class="cert-filter-btn active px-3.5 py-2 rounded-xl font-mono text-xs font-semibold bg-white text-black transition-all"
+          >
+            Semua (12)
+          </button>
+          <button
+            type="button"
+            data-cert-filter="global"
+            class="cert-filter-btn px-3.5 py-2 rounded-xl font-mono text-xs text-neutral-400 hover:text-white hover:bg-white/[0.04] transition-all"
+          >
+            Sertifikasi Global (03)
+          </button>
+          <button
+            type="button"
+            data-cert-filter="bootcamp"
+            class="cert-filter-btn px-3.5 py-2 rounded-xl font-mono text-xs text-neutral-400 hover:text-white hover:bg-white/[0.04] transition-all"
+          >
+            Bootcamp (02)
+          </button>
+          <button
+            type="button"
+            data-cert-filter="webinar"
+            class="cert-filter-btn px-3.5 py-2 rounded-xl font-mono text-xs text-neutral-400 hover:text-white hover:bg-white/[0.04] transition-all"
+          >
+            Webinar &amp; Seminar (07)
+          </button>
+        </div>
+
+        <div class="relative w-full lg:w-72">
+          <svg class="w-4 h-4 text-neutral-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+          </svg>
+          <input
+            type="text"
+            id="certSearchInput"
+            placeholder="Cari sertifikat atau ID..."
+            class="w-full rounded-xl border border-[#242424] bg-[#050505] pl-10 pr-4 py-2 text-xs font-mono text-white placeholder-neutral-500 focus:outline-none focus:border-white/50"
+          />
+        </div>
+      </div>
+
+      <!-- Visual Certificates Grid -->
+      <div id="certificatesVisualGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Rendered dynamically from CERTIFICATES_DATA with prominent 16:10 visual certificate display -->
+      </div>
+
+      <div id="certEmptyState" class="hidden mono-card rounded-2xl p-10 text-center space-y-2">
+        <p class="text-lg font-bold text-white">Sertifikat tidak ditemukan</p>
+        <p class="text-xs font-mono text-neutral-400">Coba kata kunci lain atau kembalikan filter ke "Semua".</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       PAGE 3: #projects (ALL 7 GITHUB ENGINEERING & SECURITY PROJECTS)
+       ======================================================================== -->
+  <section id="view-projects" class="page-view hidden max-w-6xl mx-auto px-4 sm:px-6 pt-32 sm:pt-36 pb-24 space-y-10">
+    <!-- Page Header -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#242424] pb-8">
+      <div class="space-y-2">
+        <p class="font-mono text-xs text-neutral-500 uppercase tracking-widest">// 03. ENGINEERING &amp; SECURITY ARCHIVE</p>
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
+          Proyek <span class="font-serif italic font-normal text-neutral-300">Teknis &amp; Keamanan</span>
+        </h1>
+        <p class="text-neutral-400 text-sm sm:text-base max-w-2xl">
+          Seluruh 7 proyek rekayasa keamanan cloud, hardening klaster Kubernetes, platform SOC/SIEM, serta pengembangan aplikasi web &amp; IoT dari <a href="https://github.com/Alfan2005" target="_blank" rel="noopener noreferrer" class="text-white underline underline-offset-4">github.com/Alfan2005</a>.
+        </p>
+      </div>
+
+      <a
+        href="https://github.com/Alfan2005?tab=repositories"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 rounded-xl border border-[#242424] bg-[#0e0e0e] hover:border-white/50 px-4 py-2.5 font-mono text-xs text-white transition-all self-start md:self-auto"
+      >
+        <span>GitHub Repositories</span>
+        <span>↗</span>
+      </a>
+    </div>
+
+    <!-- Filter Tabs & Search Bar -->
+    <div class="mono-card rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div class="flex flex-wrap gap-1.5">
+        <button
+          type="button"
+          data-proj-filter="all"
+          class="proj-filter-btn active px-3.5 py-2 rounded-xl font-mono text-xs font-semibold bg-white text-black transition-all"
+        >
+          Semua (07)
+        </button>
+        <button
+          type="button"
+          data-proj-filter="cloud-k8s"
+          class="proj-filter-btn px-3.5 py-2 rounded-xl font-mono text-xs text-neutral-400 hover:text-white hover:bg-white/[0.04] transition-all"
+        >
+          Cloud &amp; K8s Security (03)
+        </button>
+        <button
+          type="button"
+          data-proj-filter="soc-detection"
+          class="proj-filter-btn px-3.5 py-2 rounded-xl font-mono text-xs text-neutral-400 hover:text-white hover:bg-white/[0.04] transition-all"
+        >
+          SOC &amp; Threat Detection (01)
+        </button>
+        <button
+          type="button"
+          data-proj-filter="web-iot"
+          class="proj-filter-btn px-3.5 py-2 rounded-xl font-mono text-xs text-neutral-400 hover:text-white hover:bg-white/[0.04] transition-all"
+        >
+          Web &amp; IoT (03)
+        </button>
+      </div>
+
+      <!-- Search Input -->
+      <div class="relative w-full lg:w-72">
+        <svg class="w-4 h-4 text-neutral-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+        </svg>
+        <input
+          type="text"
+          id="projectSearchInput"
+          placeholder="Cari proyek atau tech stack..."
+          class="w-full rounded-xl border border-[#242424] bg-[#050505] pl-10 pr-4 py-2 text-xs font-mono text-white placeholder-neutral-500 focus:outline-none focus:border-white/50"
+        />
+      </div>
+    </div>
+
+    <!-- All 7 Projects Grid -->
+    <div id="allProjectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <!-- Rendered dynamically from PROJECTS_DATA -->
+    </div>
+
+    <!-- Empty Project Search State -->
+    <div id="projectEmptyState" class="hidden mono-card rounded-2xl p-10 text-center space-y-2">
+      <p class="text-lg font-bold text-white">Proyek tidak ditemukan</p>
+      <p class="text-xs font-mono text-neutral-400">Coba kata kunci lain atau pilih tab "Semua (07)".</p>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       PAGE 5: #contact (KONTAK & KOLABORASI)
+       ======================================================================== -->
+  <section id="view-contact" class="page-view hidden max-w-6xl mx-auto px-4 sm:px-6 pt-32 sm:pt-36 pb-24 space-y-12">
+    <div class="mono-card rounded-3xl p-8 sm:p-14 text-center space-y-6">
+      <span class="inline-flex items-center gap-2 rounded-full border border-[#242424] bg-[#050505] px-4 py-1.5 font-mono text-xs text-neutral-300">
+        // 05. CONTACT &amp; AVAILABILITY
+      </span>
+
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white max-w-3xl mx-auto leading-tight">
+        Mari berdiskusi seputar <span class="font-serif italic font-normal text-neutral-300">CloudSecOps, Blue Team &amp; Software Engineering</span>.
+      </h1>
+
+      <p class="text-neutral-400 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+        Terbuka untuk kesempatan magang (internship), riset keamanan infrastruktur cloud &amp; Kubernetes, maupun kolaborasi pengembangan aplikasi web yang aman.
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+        <button
+          type="button"
+          onclick="copyToClipboard('mahardhikayp86@gmail.com', 'Email disalin: mahardhikayp86@gmail.com')"
+          class="inline-flex items-center gap-2 rounded-xl bg-white hover:bg-neutral-200 text-black font-semibold text-sm px-6 py-3.5 transition-all active:scale-95"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span>mahardhikayp86@gmail.com</span>
+        </button>
+
+        <a
+          href="https://wa.me/6281358066721"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 rounded-xl border border-[#242424] bg-[#050505] hover:border-white/50 text-white font-medium text-sm px-6 py-3.5 transition-all"
+        >
+          <span>WhatsApp: +62 813-5806-6721</span>
+        </a>
+      </div>
+
+      <!-- Direct Profile Links -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto pt-6 text-left">
+        <a
+          href="https://github.com/Alfan2005"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="rounded-2xl border border-[#242424] bg-[#050505] hover:border-white/50 p-5 flex items-center justify-between transition-all"
+        >
+          <div>
+            <span class="font-mono text-[11px] text-neutral-500 uppercase">GitHub</span>
+            <p class="font-mono text-sm font-semibold text-white mt-0.5">github.com/Alfan2005</p>
+          </div>
+          <span class="font-mono text-neutral-400">↗</span>
+        </a>
+
+        <a
+          href="https://www.linkedin.com/in/alfan-mahardhika-yud-a-p-46a9b9350"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="rounded-2xl border border-[#242424] bg-[#050505] hover:border-white/50 p-5 flex items-center justify-between transition-all"
+        >
+          <div>
+            <span class="font-mono text-[11px] text-neutral-500 uppercase">LinkedIn</span>
+            <p class="font-mono text-sm font-semibold text-white mt-0.5">Alfan Mahardhika Yuda P.</p>
+          </div>
+          <span class="font-mono text-neutral-400">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       GLOBAL MINIMALIST FOOTER
+       ======================================================================== -->
+  <footer class="max-w-6xl mx-auto px-4 sm:px-6 pb-10">
+    <div class="pt-6 border-t border-[#242424] flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-xs text-neutral-500">
+      <span>© 2026 Alfan Mahardhika Yuda Prajakusuma.</span>
+      <span>Surabaya, East Java • Indonesia</span>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       MODAL 1: PROJECT ARCHITECTURAL DETAIL MODAL
+       ======================================================================== -->
+  <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
+    <div class="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl border border-[#242424] bg-[#0e0e0e] p-6 sm:p-7 shadow-2xl">
+      <div class="flex items-start justify-between gap-4 border-b border-[#242424] pb-4">
+        <div>
+          <span id="modalProjCategory" class="font-mono text-[11px] text-neutral-400 uppercase tracking-wider">Category</span>
+          <h3 id="modalProjTitle" class="text-xl sm:text-2xl font-bold text-white mt-1">Project Title</h3>
+        </div>
+        <button
+          type="button"
+          onclick="closeProjectModal()"
+          class="p-2 rounded-xl border border-[#242424] bg-[#050505] text-neutral-400 hover:text-white transition-colors"
+          aria-label="Tutup Modal"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="mt-5 space-y-5 text-sm text-neutral-300 leading-relaxed">
+        <p id="modalProjSummary"></p>
+
+        <div>
+          <h4 class="font-mono text-xs text-neutral-400 uppercase tracking-wider mb-2.5">Arsitektur &amp; Sorotan Implementasi</h4>
+          <ul id="modalProjHighlights" class="space-y-2 text-xs sm:text-sm text-neutral-300 list-disc pl-5"></ul>
+        </div>
+
+        <div>
+          <h4 class="font-mono text-xs text-neutral-400 uppercase tracking-wider mb-2.5">Tech Stack</h4>
+          <div id="modalProjTags" class="flex flex-wrap gap-1.5"></div>
+        </div>
+      </div>
+
+      <div class="mt-6 pt-4 border-t border-[#242424] flex flex-wrap items-center justify-between gap-3">
+        <a
+          id="modalProjRepo"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 rounded-xl bg-white hover:bg-neutral-200 text-black font-semibold text-xs px-4 py-2.5 transition-all"
+        >
+          <span>Buka Repositori GitHub</span>
+          <span>↗</span>
+        </a>
+
+        <button
+          type="button"
+          onclick="closeProjectModal()"
+          class="rounded-xl border border-[#242424] bg-[#050505] hover:border-white/50 text-neutral-300 font-mono text-xs px-4 py-2.5 transition-colors"
+        >
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 2: CERTIFICATE LIGHTBOX VIEWER
+       ======================================================================== -->
+  <div id="certLightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/90 backdrop-blur-md">
+    <div class="w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-2xl border border-[#242424] bg-[#0e0e0e] p-5 sm:p-7 shadow-2xl space-y-5">
+      <div class="flex items-start justify-between gap-4 border-b border-[#242424] pb-4">
+        <div>
+          <span id="lbCategory" class="font-mono text-[11px] text-neutral-400 uppercase tracking-wider">SERTIFIKASI</span>
+          <h3 id="lbTitle" class="text-xl sm:text-2xl font-bold text-white mt-1">Judul Sertifikat</h3>
+          <p id="lbIssuer" class="text-xs sm:text-sm text-neutral-400 mt-0.5">Penerbit</p>
+        </div>
+        <button
+          type="button"
+          onclick="closeCertLightbox()"
+          class="p-2 rounded-xl border border-[#242424] bg-[#050505] text-neutral-400 hover:text-white"
+          aria-label="Tutup Lightbox"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Large Certificate Preview Canvas -->
+      <div id="lbVisualContainer" class="w-full rounded-xl border border-[#242424] bg-[#050505] overflow-hidden flex items-center justify-center min-h-[260px]">
+        <!-- Visual injected dynamically -->
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#242424] font-mono text-xs">
+        <div class="space-y-0.5">
+          <span class="text-neutral-500 block">ID Kredensial &amp; Periode</span>
+          <span id="lbMeta" class="text-white"></span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <a
+            id="lbVerifyBtn"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hidden rounded-xl bg-white hover:bg-neutral-200 text-black font-semibold px-4 py-2 transition-all"
+          >
+            Verifikasi Resmi ↗
+          </a>
+          <button
+            type="button"
+            onclick="closeCertLightbox()"
+            class="rounded-xl border border-[#242424] bg-[#050505] hover:border-white/50 text-neutral-300 px-4 py-2 transition-colors"
+          >
+            Tutup
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       TOAST NOTIFICATION
+       ======================================================================== -->
+  <div
+    id="toast"
+    class="fixed bottom-6 right-6 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300 flex items-center gap-2.5 rounded-xl border border-white/30 bg-[#0e0e0e] px-4 py-3 shadow-2xl"
+  >
+    <span class="w-2 h-2 rounded-full bg-white"></span>
+    <span id="toastMessage" class="font-mono text-xs text-white">Berhasil disalin!</span>
+  </div>
+
+  <!-- ========================================================================
+       JAVASCRIPT: PROJECTS DATA, CERTIFICATES DATA, HASH ROUTING & MODALS
+       ======================================================================== -->
+  <script>
+    // ==========================================================================
+    // 1. HASH ROUTING & PAGE NAVIGATION (5 DEDICATED PAGES)
+    // ==========================================================================
+    const VALID_ROUTES = ['home', 'about', 'projects', 'certificates', 'contact'];
+
+    function navigateTo(route) {
+      const targetRoute = VALID_ROUTES.includes(route) ? route : 'home';
+
+      // Hide all page views, then reveal target view
+      document.querySelectorAll('.page-view').forEach((section) => {
+        section.classList.add('hidden');
+      });
+      const activeSection = document.getElementById(`view-${targetRoute}`);
+      if (activeSection) {
+        activeSection.classList.remove('hidden');
+      }
+
+      // Update Desktop Nav active states
+      document.querySelectorAll('.nav-route-btn').forEach((btn) => {
+        const isCurrent = btn.getAttribute('data-route') === targetRoute;
+        if (isCurrent) {
+          btn.classList.add('bg-white', 'text-black', 'font-semibold');
+          btn.classList.remove('text-neutral-400', 'hover:text-white', 'hover:bg-white/[0.04]');
+        } else {
+          btn.classList.remove('bg-white', 'text-black', 'font-semibold');
+          btn.classList.add('text-neutral-400', 'hover:text-white', 'hover:bg-white/[0.04]');
+        }
+      });
+
+      // Update Mobile Nav active states & close drawer
+      document.querySelectorAll('.mobile-route-btn').forEach((btn) => {
+        const isCurrent = btn.getAttribute('data-route') === targetRoute;
+        if (isCurrent) {
+          btn.classList.add('bg-white', 'text-black', 'font-semibold');
+          btn.classList.remove('text-neutral-300');
+        } else {
+          btn.classList.remove('bg-white', 'text-black', 'font-semibold');
+          btn.classList.add('text-neutral-300');
+        }
+      });
+
+      const mobileMenu = document.getElementById('mobileMenu');
+      if (mobileMenu) mobileMenu.classList.add('hidden');
+
+      if (window.location.hash !== `#${targetRoute}`) {
+        history.replaceState(null, '', `#${targetRoute}`);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    window.addEventListener('hashchange', () => {
+      const route = window.location.hash.replace('#', '');
+      navigateTo(route || 'home');
+    });
+
+    // ==========================================================================
+    // 2. PROJECTS DATA (ALL 7 GITHUB REPOSITORIES)
+    // ==========================================================================
+    const PROJECTS_DATA = [
+      {
+        id: 'azure-cloudsecops-governance',
+        title: 'Azure CloudSecOps Governance',
+        category: 'cloud-k8s',
+        categoryLabel: 'Cloud & K8s Security',
+        featured: true,
+        summary:
+          'Implementasi tata kelola keamanan cloud (Cloud Governance), least-privilege RBAC, segmentasi jaringan Network Security Group (NSG), serta audit logging terpusat pada Microsoft Azure.',
+        highlights: [
+          'Penerapan prinsip Least-Privilege Access menggunakan custom dan built-in Azure RBAC roles untuk membatasi permukaan serangan identitas.',
+          'Segmentasi lalu lintas subnet dan virtual machine menggunakan aturan Network Security Group (NSG) berbasis zero-trust.',
+          'Konfigurasi Azure Activity Log dan diagnostic settings untuk visibilitas audit serta kepatuhan konfigurasi infrastruktur cloud.',
+        ],
+        tags: ['Microsoft Azure', 'CloudSecOps', 'RBAC', 'NSG', 'Audit Logging'],
+        repoUrl: 'https://github.com/Alfan2005/azure-cloudsecops-governance',
+      },
+      {
+        id: 'k8s-runtime-incident-response',
+        title: 'K8s Runtime Incident Response',
+        category: 'cloud-k8s',
+        categoryLabel: 'Cloud & K8s Security',
+        featured: true,
+        summary:
+          'Sistem deteksi ancaman runtime Kubernetes secara real-time dan otomasi respons insiden berbasis kerangka NIST SP 800-61 menggunakan Falco eBPF, forensik SHA-256, dan karantina jaringan.',
+        highlights: [
+          'Deteksi perilaku mencurigakan di tingkat kernel container (seperti shell spawning atau pembacaan file sensitif) menggunakan Falco eBPF.',
+          'Eksekusi alur Incident Response terstruktur mengikuti fase NIST SP 800-61 (Detection, Containment, Eradication, Recovery).',
+          'Pengumpulan bukti forensik otomatis dengan verifikasi integritas hash SHA-256 serta isolasi pod terkompromi melalui karantina jaringan.',
+        ],
+        tags: ['Kubernetes', 'Falco eBPF', 'NIST SP 800-61', 'SHA-256 Forensics', 'Incident Response'],
+        repoUrl: 'https://github.com/Alfan2005/k8s-runtime-incident-response',
+      },
+      {
+        id: 'cyberguard',
+        title: 'CyberGuard — Mini-SIEM & SOC Platform',
+        category: 'soc-detection',
+        categoryLabel: 'SOC & Threat Detection',
+        featured: true,
+        summary:
+          'Platform Mini-SIEM & SOC Incident Response full-stack dengan FastAPI, PostgreSQL, React, TypeScript, dan mesin deteksi ancaman berbasis pemetaan MITRE ATT&CK.',
+        highlights: [
+          'Pipeline ingesti dan normalisasi log keamanan multi-sumber dilengkapi penyamaran kredensial sensitif otomatis (auto-redaction).',
+          'Korelasi ancaman berbasis MITRE ATT&CK untuk mendeteksi serangan SSH Brute-Force (T1110) dan Network Port-Scan (T1046) dengan skor risiko dinamis.',
+          'Kontrol akses berbasis peran (RBAC JWT), manajemen kasus eskalasi insiden analis, dan immutable audit trail.',
+        ],
+        tags: ['Python', 'FastAPI', 'PostgreSQL', 'React', 'TypeScript', 'MITRE ATT&CK'],
+        repoUrl: 'https://github.com/Alfan2005/cyberguard',
+      },
+      {
+        id: 'kubernetes-security-hardening',
+        title: 'Kubernetes Security Hardening',
+        category: 'cloud-k8s',
+        categoryLabel: 'Cloud & K8s Security',
+        featured: false,
+        summary:
+          'Pengerasan keamanan klaster Kubernetes berlapis (defense-in-depth): audit CIS Benchmark, pemindaian kerentanan CVE/IaC dengan Trivy, Pod Security Standards (PSS), RBAC, dan Calico NetworkPolicy.',
+        highlights: [
+          'Evaluasi postur keamanan klaster terhadap standar CIS Kubernetes Benchmark untuk menutup celah misconfiguration.',
+          'Pemindaian image kontainer dan manifest Infrastructure-as-Code (IaC) menggunakan Trivy sebelum deployment.',
+          'Isolasi komunikasi antar-namespace dan antar-pod dengan kebijakan default-deny menggunakan Calico NetworkPolicy dan Restricted PSS.',
+        ],
+        tags: ['Kubernetes', 'CIS Benchmark', 'Trivy', 'Calico NetworkPolicy', 'PSS', 'RBAC'],
+        repoUrl: 'https://github.com/Alfan2005/kubernetes-security-hardening',
+      },
+      {
+        id: 'e-aspirasi-desa-jarak',
+        title: 'E-Aspirasi Desa Jarak',
+        category: 'web-iot',
+        categoryLabel: 'Web & IoT',
+        featured: false,
+        summary:
+          'Aplikasi web layanan publik desa yang mempermudah masyarakat melaporkan kerusakan fasilitas umum serta memantau status tindak lanjut perbaikan secara transparan.',
+        highlights: [
+          'Antarmuka pelaporan aspirasi warga yang responsif dan mudah diakses dari perangkat seluler maupun desktop.',
+          'Alur kategorisasi laporan fasilitas desa dan pelacakan progres penanganan oleh perangkat desa.',
+          'Struktur kode modular berbasis JavaScript modern untuk kemudahan pemeliharaan dan pengembangan fitur.',
+        ],
+        tags: ['JavaScript', 'HTML5', 'CSS3', 'Civic Tech', 'Web App'],
+        repoUrl: 'https://github.com/Alfan2005/E-Aspirasi-Desa-Jarak',
+      },
+      {
+        id: 'uptime-monitor-saas',
+        title: 'Uptime Monitor SaaS',
+        category: 'web-iot',
+        categoryLabel: 'Web & IoT',
+        featured: false,
+        summary:
+          'Antarmuka platform pemantauan ketersediaan layanan web (uptime monitoring), latensi respons endpoint, dan status kesehatan infrastruktur secara real-time.',
+        highlights: [
+          'Visualisasi status operasional layanan (Operational, Degraded, Outage) dan riwayat waktu respons.',
+          'Desain dasbor bersih yang berfokus pada keterbacaan metrik keandalan sistem dan alert insiden layanan.',
+        ],
+        tags: ['HTML5', 'CSS3', 'JavaScript', 'Monitoring', 'SaaS UI'],
+        repoUrl: 'https://github.com/Alfan2005/uptime-monitor-saas',
+      },
+      {
+        id: 'iot-energy-monitoring-pipeline',
+        title: 'IoT Energy Monitoring Pipeline',
+        category: 'web-iot',
+        categoryLabel: 'Web & IoT',
+        featured: false,
+        summary:
+          'Data pipeline pemantauan konsumsi energi IoT secara end-to-end menggunakan protokol MQTT, penyimpanan terstruktur SQLite, dan dasbor analitik interaktif Streamlit.',
+        highlights: [
+          'Subscriber Python yang menerima aliran telemetri sensor daya listrik secara real-time melalui broker MQTT.',
+          'Validasi dan penyimpanan deret waktu (time-series) konsumsi energi ke dalam basis data ringan SQLite.',
+          'Dasbor pemantauan interaktif berbasis Streamlit untuk memvisualisasikan tren beban daya dan efisiensi energi.',
+        ],
+        tags: ['Python', 'MQTT', 'SQLite', 'Streamlit', 'IoT Telemetry'],
+        repoUrl: 'https://github.com/Alfan2005/iot-energy-monitoring-pipeline',
+      },
+    ];
+
+    function buildProjectCardHTML(proj) {
+      const tagsHTML = proj.tags
+        .slice(0, 4)
+        .map(
+          (tag) =>
+            `<span class="font-mono text-[10px] text-neutral-300 bg-[#050505] border border-[#242424] px-2 py-0.5 rounded">${tag}</span>`
+        )
+        .join('');
+
+      return `
+        <article class="mono-card rounded-2xl p-6 flex flex-col justify-between space-y-5 group">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2 font-mono text-[11px] text-neutral-400">
+              <span>${proj.categoryLabel}</span>
+              <a
+                href="${proj.repoUrl}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-neutral-400 hover:text-white transition-colors"
+                title="Buka GitHub Repository"
+              >
+                GitHub ↗
+              </a>
+            </div>
+
+            <h3 class="text-lg font-bold text-white group-hover:text-neutral-200 transition-colors leading-snug">
+              ${proj.title}
+            </h3>
+
+            <p class="text-xs sm:text-sm text-neutral-400 leading-relaxed line-clamp-3">
+              ${proj.summary}
+            </p>
+          </div>
+
+          <div class="space-y-4 pt-3 border-t border-[#242424]">
+            <div class="flex flex-wrap gap-1.5">
+              ${tagsHTML}
+            </div>
+
+            <div class="flex items-center justify-between gap-2">
+              <button
+                type="button"
+                onclick="openProjectModal('${proj.id}')"
+                class="font-mono text-xs text-white hover:underline underline-offset-4"
+              >
+                Detail Arsitektur →
+              </button>
+
+              <a
+                href="${proj.repoUrl}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="rounded-lg border border-[#242424] bg-[#050505] hover:border-white/50 px-2.5 py-1 font-mono text-[11px] text-neutral-300 hover:text-white transition-colors"
+              >
+                Source Code
+              </a>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderHomeFeaturedProjects() {
+      const container = document.getElementById('homeFeaturedProjectsGrid');
+      if (!container) return;
+      const featured = PROJECTS_DATA.filter((p) => p.featured).slice(0, 3);
+      container.innerHTML = featured.map(buildProjectCardHTML).join('');
+    }
+
+    let currentProjFilter = 'all';
+    let currentProjQuery = '';
+
+    function renderAllProjects() {
+      const grid = document.getElementById('allProjectsGrid');
+      const emptyState = document.getElementById('projectEmptyState');
+      if (!grid) return;
+
+      const filtered = PROJECTS_DATA.filter((proj) => {
+        const matchesCat = currentProjFilter === 'all' || proj.category === currentProjFilter;
+        const q = currentProjQuery.toLowerCase();
+        const matchesSearch =
+          !q ||
+          proj.title.toLowerCase().includes(q) ||
+          proj.summary.toLowerCase().includes(q) ||
+          proj.tags.some((t) => t.toLowerCase().includes(q));
+        return matchesCat && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        if (emptyState) emptyState.classList.remove('hidden');
+        return;
+      }
+
+      if (emptyState) emptyState.classList.add('hidden');
+      grid.innerHTML = filtered.map(buildProjectCardHTML).join('');
+    }
+
+    function openProjectModal(projId) {
+      const proj = PROJECTS_DATA.find((p) => p.id === projId);
+      if (!proj) return;
+
+      document.getElementById('modalProjCategory').textContent = proj.categoryLabel;
+      document.getElementById('modalProjTitle').textContent = proj.title;
+      document.getElementById('modalProjSummary').textContent = proj.summary;
+      document.getElementById('modalProjRepo').href = proj.repoUrl;
+
+      document.getElementById('modalProjHighlights').innerHTML = proj.highlights
+        .map((item) => `<li>${item}</li>`)
+        .join('');
+
+      document.getElementById('modalProjTags').innerHTML = proj.tags
+        .map(
+          (tag) =>
+            `<span class="font-mono text-xs text-neutral-200 bg-[#050505] border border-[#242424] px-2.5 py-1 rounded-lg">${tag}</span>`
+        )
+        .join('');
+
+      const modal = document.getElementById('projectModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeProjectModal() {
+      const modal = document.getElementById('projectModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('projectModal').addEventListener('click', (e) => {
+      if (e.target.id === 'projectModal') closeProjectModal();
+    });
+
+    document.querySelectorAll('.proj-filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.proj-filter-btn').forEach((b) => {
+          b.classList.remove('bg-white', 'text-black', 'font-semibold');
+          b.classList.add('text-neutral-400');
+        });
+        btn.classList.add('bg-white', 'text-black', 'font-semibold');
+        btn.classList.remove('text-neutral-400');
+
+        currentProjFilter = btn.getAttribute('data-proj-filter');
+        renderAllProjects();
+      });
+    });
+
+    const projectSearchInput = document.getElementById('projectSearchInput');
+    if (projectSearchInput) {
+      projectSearchInput.addEventListener('input', (e) => {
+        currentProjQuery = e.target.value.trim();
+        renderAllProjects();
+      });
+    }
+
+    // ==========================================================================
+    // 3. CERTIFICATES DATA (12 CERTIFICATES: 03 GLOBAL, 02 BOOTCAMP, 07 WEBINAR)
+    // ==========================================================================
+    const CERTIFICATES_DATA = [
+      {
+        id: 'fortinet-nse3-cert',
+        category: 'global',
+        categoryLabel: 'Sertifikasi Global',
+        specimenStyle: 'fortinet',
+        title: 'Fortinet NSE 3 Certified in Cybersecurity',
+        issuer: 'Fortinet Training Institute',
+        signatory: 'Ken Xie (CEO) & Michael Xie (CTO)',
+        dateText: 'December 1, 2026 – December 1, 2028',
+        credentialId: '0444929898AM',
+        verifyUrl: 'https://training.fortinet.com/admin/tool/certificate/index.php',
+        fileName: 'Fortinet NSE 3 Certified in Cybersecurity_page-0001.jpg',
+        imageUrl: 'assets/certificates/Fortinet NSE 3 Certified in Cybersecurity_page-0001.jpg',
+      },
+      {
+        id: 'aws-cloud-practitioner-cert',
+        category: 'global',
+        categoryLabel: 'Sertifikasi Global',
+        specimenStyle: 'aws',
+        title: 'AWS Cloud Practitioner Essentials',
+        issuer: 'AWS Training & Certification',
+        signatory: 'Michelle Vaz • Director, AWS Training',
+        dateText: 'Completed: July 16, 2026',
+        credentialId: '13569982-2a15-4cc8-be3e-35768509fd43',
+        verifyUrl: 'https://www.credly.com/badges/13569982-2a15-4cc8-be3e-35768509fd43',
+        fileName: 'AWS ALFAN_page-0001.jpg',
+        imageUrl: 'assets/certificates/AWS ALFAN_page-0001.jpg',
+      },
+      {
+        id: 'google-gemini-certified',
+        category: 'global',
+        categoryLabel: 'Sertifikasi Global',
+        specimenStyle: 'gemini',
+        title: 'Siswa Tersertifikasi Gemini (Universitas)',
+        issuer: 'Google for Education',
+        signatory: 'Google AI Education Qualification',
+        dateText: '01/09/2026 – 01/09/2029',
+        credentialId: 'GFE-GEMINI-2026',
+        verifyUrl: '',
+        fileName: 'Siswa Tersertifikasi Gemini.jpg',
+        imageUrl: 'assets/certificates/Siswa Tersertifikasi Gemini.jpg',
+      },
+      {
+        id: 'digital-skola-cloud-engineer',
+        category: 'bootcamp',
+        categoryLabel: 'Bootcamp',
+        specimenStyle: 'digitalskola',
+        title: 'Cloud Engineer Bootcamp (Grade: Excellent)',
+        issuer: 'Digital Skola',
+        signatory: 'Stephanie Octavia • CEO Digital Skola',
+        dateText: 'Issued: 07 October 2026',
+        credentialId: '005/BC/GRD/CE6/X/2026',
+        verifyUrl: '',
+        fileName: '005-BC-GRD-CE6-X-2026.png',
+        imageUrl: 'assets/certificates/005-BC-GRD-CE6-X-2026.png',
+      },
+      {
+        id: 'merdeka-siber-bootcamp',
+        category: 'bootcamp',
+        categoryLabel: 'Bootcamp',
+        specimenStyle: 'merdekasiber',
+        title: 'Cybersecurity Bootcamp (On-going)',
+        issuer: 'Merdeka Siber',
+        signatory: 'Ira Damayanti • Coordinator of Merdeka Siber',
+        dateText: '2026 – Sekarang',
+        credentialId: 'MS-BC-2026',
+        verifyUrl: '',
+        fileName: '',
+        imageUrl: '',
+      },
+      {
+        id: 'ms-wbnr-1201',
+        category: 'webinar',
+        categoryLabel: 'Webinar & Seminar',
+        specimenStyle: 'merdekasiber',
+        title: 'Blue Team Perspective – Attack Vector Landscape 101',
+        issuer: 'Merdeka Siber • Speaker: Dendra Fahrezi',
+        signatory: 'Ira Damayanti • Coordinator of Merdeka Siber',
+        dateText: '06 Desember 2026',
+        credentialId: 'MS-WBNR1201-2026-075',
+        verifyUrl: '',
+        fileName: 'MS-WBNR1201-2026-075_page-0001.jpg',
+        imageUrl: 'assets/certificates/MS-WBNR1201-2026-075_page-0001.jpg',
+      },
+      {
+        id: 'ms-wbnr-1105',
+        category: 'webinar',
+        categoryLabel: 'Webinar & Seminar',
+        specimenStyle: 'merdekasiber',
+        title: 'Hacking in Silence — Unveiling SQL Injection',
+        issuer: 'Merdeka Siber • Speaker: Fathan Nidar',
+        signatory: 'Ira Damayanti • Coordinator of Merdeka Siber',
+        dateText: '29 November 2026',
+        credentialId: 'MS-WBNR1105-2026-030',
+        verifyUrl: '',
+        fileName: 'MS-WBNR1105-2026-030_page-0001.jpg',
+        imageUrl: 'assets/certificates/MS-WBNR1105-2026-030_page-0001.jpg',
+      },
+      {
+        id: 'ms-wbnr-1103',
+        category: 'webinar',
+        categoryLabel: 'Webinar & Seminar',
+        specimenStyle: 'merdekasiber',
+        title: 'Building an AI-Powered Pentesting Assistant with Artex',
+        issuer: 'Merdeka Siber • Speaker: Muhammad Hikmah Husnuzon',
+        signatory: 'Ira Damayanti • Coordinator of Merdeka Siber',
+        dateText: '15 November 2026',
+        credentialId: 'MS-WBNR1103-2026-203',
+        verifyUrl: '',
+        fileName: 'MS-WBNR1103-2026-203_page-0001.jpg',
+        imageUrl: 'assets/certificates/MS-WBNR1103-2026-203_page-0001.jpg',
+      },
+      {
+        id: 'ms-wbnr-0901',
+        category: 'webinar',
+        categoryLabel: 'Webinar & Seminar',
+        specimenStyle: 'merdekasiber',
+        title: 'Cross-Tenant Cookie Hijacking & Persistent Session Lock',
+        issuer: 'Merdeka Siber • Speaker: Sanjaya Muhamad Faishal',
+        signatory: 'Ira Damayanti • Coordinator of Merdeka Siber',
+        dateText: '06 September 2026',
+        credentialId: 'MS-WBNR0901-2026-115',
+        verifyUrl: '',
+        fileName: 'MS-WBNR0901-2026-115_page-0001.jpg',
+        imageUrl: 'assets/certificates/MS-WBNR0901-2026-115_page-0001.jpg',
+      },
+      {
+        id: 'ms-wbnr-0805',
+        category: 'webinar',
+        categoryLabel: 'Webinar & Seminar',
+        specimenStyle: 'merdekasiber',
+        title: 'When Bugs Chain — From CVE to WordPress RCE',
+        issuer: 'Merdeka Siber • Speaker: Irsyad Muhammad Fawwaz',
+        signatory: 'Ira Damayanti • Coordinator of Merdeka Siber',
+        dateText: '30 Agustus 2026',
+        credentialId: 'MS-WBNR0805-2026-064',
+        verifyUrl: '',
+        fileName: 'MS-WBNR0805-2026-064_page-0001.jpg',
+        imageUrl: 'assets/certificates/MS-WBNR0805-2026-064_page-0001.jpg',
+      },
+      {
+        id: 'ms-wbnr-0802',
+        category: 'webinar',
+        categoryLabel: 'Webinar & Seminar',
+        specimenStyle: 'merdekasiber',
+        title: 'Bug Bounty From Zero to First Bounty',
+        issuer: 'Merdeka Siber • Speaker: Delbert Giovanni Lie',
+        dateText: '09 Agustus 2026',
+        signatory: 'Ira Damayanti • Coordinator of Merdeka Siber',
+        credentialId: 'MS-WBNR0802-2026-062',
+        verifyUrl: '',
+        fileName: 'MS-WBNR0802-2026-062_page-0001.jpg',
+        imageUrl: 'assets/certificates/MS-WBNR0802-2026-062_page-0001.jpg',
+      },
+      {
+        id: 'ms-wbnr-0801',
+        category: 'webinar',
+        categoryLabel: 'Webinar & Seminar',
+        specimenStyle: 'merdekasiber',
+        title: 'Strategi Efektif Menemukan Celah Keamanan Menggunakan AI Secara Presisi & Terarah',
+        issuer: 'Merdeka Siber • Speaker: Teguh Darmawangsa',
+        signatory: 'Ira Damayanti • Coordinator of Merdeka Siber',
+        dateText: '02 Agustus 2026',
+        credentialId: 'MS-WBNR0801-2026-108',
+        verifyUrl: '',
+        fileName: 'MS-WBNR0801-2026-108_page-0001.jpg',
+        imageUrl: 'assets/certificates/MS-WBNR0801-2026-108_page-0001.jpg',
+      },
+    ];
+
+    // ==========================================================================
+    // 4. DIGITAL BADGES (1:1 SQUARE CREDENTIALS — ISC2, AWS & FORTINET NSE 3)
+    // ==========================================================================
+    const DIGITAL_BADGES_DATA = [
+      {
+        id: 'isc2-candidate-badge',
+        title: 'ISC2 Candidate',
+        issuer: 'ISC2',
+        platform: 'Credly Verified Badge',
+        dateText: 'Issued: May 18, 2026 • Expires: May 31, 2027',
+        credentialId: '6827a761-b0cd-443c-a73f-b215f8ce5b9b',
+        verifyUrl: 'https://www.credly.com/badges/6827a761-b0cd-443c-a73f-b215f8ce5b9b',
+        emblemType: 'isc2',
+        imageUrl: 'assets/badges/isc2-candidate.png',
+        description:
+          'Kredensial resmi ISC2 Candidate sebagai komitmen terhadap standar etika profesional keamanan informasi (ISC2 Code of Ethics) dan jalur sertifikasi keamanan siber global.',
+      },
+      {
+        id: 'aws-cloud-essentials-badge',
+        title: 'AWS Knowledge: Cloud Essentials – Training Badge',
+        issuer: 'Amazon Web Services Training and Certification',
+        platform: 'Credly Verified Badge',
+        dateText: 'Issued: Jul 17, 2026 • Does not expire',
+        credentialId: '13569982-2a15-4cc8-be3e-35768509fd43',
+        verifyUrl: 'https://www.credly.com/badges/13569982-2a15-4cc8-be3e-35768509fd43',
+        emblemType: 'aws',
+        imageUrl: 'assets/badges/aws-cloud-essentials.png',
+        description:
+          'Memvalidasi pemahaman fondasi komputasi awan AWS, layanan inti (Compute, Storage, Networking, Database), arsitektur cloud, serta model tanggung jawab bersama (Shared Responsibility Model).',
+      },
+      {
+        id: 'fortinet-nse3-badge',
+        title: 'Fortinet NSE 3 Certified in Cybersecurity',
+        issuer: 'Fortinet Training Institute',
+        platform: 'Fortinet Credential',
+        dateText: 'Issued: Dec 1, 2026 • Valid until: Dec 1, 2028',
+        credentialId: '0444929898AM',
+        verifyUrl: 'https://training.fortinet.com/admin/tool/certificate/index.php',
+        emblemType: 'fortinet',
+        imageUrl: 'assets/badges/fortinet-nse3.png',
+        description:
+          'Sertifikasi kompetensi keamanan siber Fortinet NSE 3 yang mencakup lanskap ancaman modern, arsitektur keamanan jaringan generasi berikutnya (NGFW), serta operasi pertahanan siber.',
+      },
+    ];
+
+    function buildBadgeEmblemSVG(badge) {
+      if (badge.emblemType === 'isc2') {
+        return `
+          <svg class="w-28 h-28" viewBox="0 0 120 120" fill="none">
+            <rect x="14" y="14" width="92" height="92" rx="22" stroke="#fafafa" stroke-width="5" stroke-dasharray="175 20 85 20" />
+            <circle cx="92" cy="28" r="15" fill="#fafafa" />
+            <text x="92" y="32" text-anchor="middle" fill="#050505" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">ISC2</text>
+            <line x1="26" y1="48" x2="94" y2="48" stroke="#242424" stroke-width="1.5" />
+            <text x="60" y="65" text-anchor="middle" fill="#fafafa" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800" letter-spacing="0.8">CANDIDATE</text>
+            <line x1="26" y1="74" x2="94" y2="74" stroke="#242424" stroke-width="1.5" />
+            <text x="60" y="88" text-anchor="middle" fill="#a3a3a3" font-family="JetBrains Mono, monospace" font-size="7.5">VERIFIED MEMBER</text>
+          </svg>
+        `;
+      }
+
+      if (badge.emblemType === 'aws') {
+        return `
+          <svg class="w-28 h-28" viewBox="0 0 120 120" fill="none">
+            <path d="M22 16H98V86L60 106L22 86V16Z" fill="#0a0a0a" stroke="#fafafa" stroke-width="3.5" />
+            <text x="60" y="36" text-anchor="middle" fill="#fafafa" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800">aws</text>
+            <path d="M44 41C54 46 66 46 76 41" stroke="#fafafa" stroke-width="2" stroke-linecap="round" />
+            <text x="60" y="56" text-anchor="middle" fill="#d4d4d4" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700" letter-spacing="1.2">KNOWLEDGE</text>
+            <text x="60" y="70" text-anchor="middle" fill="#fafafa" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="700">Cloud Essentials</text>
+            <rect x="24" y="77" width="72" height="12" fill="#fafafa" />
+            <text x="60" y="86" text-anchor="middle" fill="#050505" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="800" letter-spacing="1.5">TRAINED</text>
+          </svg>
+        `;
+      }
+
+      return `
+        <svg class="w-28 h-28" viewBox="0 0 120 120" fill="none">
+          <rect x="18" y="16" width="84" height="88" rx="16" fill="#0a0a0a" stroke="#fafafa" stroke-width="3.5" />
+          <text x="60" y="42" text-anchor="middle" fill="#fafafa" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">NSE 3</text>
+          <text x="60" y="56" text-anchor="middle" fill="#d4d4d4" font-family="JetBrains Mono, monospace" font-size="8" font-weight="600" letter-spacing="1">CERTIFIED</text>
+          <line x1="30" y1="65" x2="90" y2="65" stroke="#404040" stroke-width="1.5" />
+          <text x="60" y="79" text-anchor="middle" fill="#fafafa" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="600">CYBERSECURITY</text>
+          <text x="60" y="94" text-anchor="middle" fill="#a3a3a3" font-family="JetBrains Mono, monospace" font-size="7" font-weight="700" letter-spacing="1.2">FORTINET</text>
+        </svg>
+      `;
+    }
+
+    function handleBadgeImageFallback(imgElement, badgeId) {
+      const badge = DIGITAL_BADGES_DATA.find((b) => b.id === badgeId);
+      if (!badge || !imgElement.parentElement) return;
+      imgElement.outerHTML = buildBadgeEmblemSVG(badge);
+    }
+
+    function renderDigitalBadges() {
+      const grid = document.getElementById('digitalBadgesGrid');
+      if (!grid) return;
+
+      grid.innerHTML = DIGITAL_BADGES_DATA.map((badge) => {
+        const visualContent = badge.imageUrl
+          ? `<img src="${badge.imageUrl}" alt="${badge.title}" onerror="handleBadgeImageFallback(this, '${badge.id}')" class="w-full h-full object-contain p-3" />`
+          : buildBadgeEmblemSVG(badge);
+
+        const verifyButton = badge.verifyUrl
+          ? `<a
+              href="${badge.verifyUrl}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 rounded-xl bg-white hover:bg-neutral-200 text-black font-semibold text-xs px-3.5 py-2 transition-all"
+            >
+              <span>Verify Badge</span>
+              <span>↗</span>
+            </a>`
+          : '';
+
+        return `
+          <article class="mono-card rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row gap-5 items-start">
+            <!-- 1:1 Square Badge Frame -->
+            <div class="w-36 h-36 sm:w-40 sm:h-40 shrink-0 rounded-2xl border border-[#242424] bg-[#050505] relative overflow-hidden flex items-center justify-center">
+              ${visualContent}
+            </div>
+
+            <!-- Badge Metadata -->
+            <div class="flex-1 space-y-3 min-w-0">
+              <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] text-neutral-400">
+                <span class="border border-[#242424] bg-[#050505] px-2 py-0.5 rounded text-neutral-200">${badge.platform}</span>
+                <span>1:1 BADGE</span>
+              </div>
+
+              <div>
+                <h3 class="text-base sm:text-lg font-bold text-white leading-snug">${badge.title}</h3>
+                <p class="text-xs text-neutral-400 mt-0.5">${badge.issuer}</p>
+              </div>
+
+              <p class="text-xs text-neutral-400 leading-relaxed">${badge.description}</p>
+
+              <div class="pt-2 border-t border-[#242424] space-y-2.5">
+                <div class="font-mono text-[11px] text-neutral-400 space-y-0.5">
+                  <p>${badge.dateText}</p>
+                  <p class="truncate text-neutral-300">ID: ${badge.credentialId}</p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                  ${verifyButton}
+                  <button
+                    type="button"
+                    onclick="copyToClipboard('${badge.credentialId}', 'ID Badge disalin: ${badge.credentialId}')"
+                    class="rounded-xl border border-[#242424] bg-[#050505] hover:border-white/50 text-neutral-300 hover:text-white font-mono text-xs px-3 py-2 transition-colors"
+                  >
+                    Copy ID
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // ==========================================================================
+    // 5. INDEXEDDB PERSISTENCE & CERTIFICATES GALLERY RENDERING
+    // ==========================================================================
+    const MEDIA_DB_NAME = 'AlfanPortfolioMediaDB';
+    const MEDIA_STORE_NAME = 'uploadedMedia';
+
+    function openMediaDB() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) {
+          reject(new Error('IndexedDB unsupported'));
+          return;
+        }
+        const request = indexedDB.open(MEDIA_DB_NAME, 1);
+        request.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(MEDIA_STORE_NAME)) {
+            db.createObjectStore(MEDIA_STORE_NAME);
+          }
+        };
+        request.onsuccess = (e) => resolve(e.target.result);
+        request.onerror = (e) => reject(e.target.error);
+      });
+    }
+
+    async function saveMediaBlobToDB(key, blob) {
+      try {
+        const db = await openMediaDB();
+        const tx = db.transaction(MEDIA_STORE_NAME, 'readwrite');
+        tx.objectStore(MEDIA_STORE_NAME).put(blob, key);
+      } catch (err) {
+        // Ignore storage quota or sandboxed iframe storage restrictions
+      }
+    }
+
+    async function hydrateSavedMediaFromDB() {
+      try {
+        const db = await openMediaDB();
+        const tx = db.transaction(MEDIA_STORE_NAME, 'readonly');
+        const store = tx.objectStore(MEDIA_STORE_NAME);
+
+        // Restore saved certificates
+        await Promise.all(
+          CERTIFICATES_DATA.map(
+            (cert) =>
+              new Promise((resolve) => {
+                const req = store.get(`cert:${cert.id}`);
+                req.onsuccess = () => {
+                  if (req.result) {
+                    cert.imageUrl = URL.createObjectURL(req.result);
+                    cert._fromDB = true;
+                  }
+                  resolve();
+                };
+                req.onerror = () => resolve();
+              })
+          )
+        );
+
+        // Restore saved digital badges
+        await Promise.all(
+          DIGITAL_BADGES_DATA.map(
+            (badge) =>
+              new Promise((resolve) => {
+                const req = store.get(`badge:${badge.id}`);
+                req.onsuccess = () => {
+                  if (req.result) {
+                    badge.imageUrl = URL.createObjectURL(req.result);
+                  }
+                  resolve();
+                };
+                req.onerror = () => resolve();
+              })
+          )
+        );
+      } catch (err) {
+        // Fallback smoothly to file paths / specimen graphics
+      }
+    }
+
+    let currentCertFilter = 'all';
+    let currentCertQuery = '';
+
+    function getIssuerCrestBadge(style) {
+      if (style === 'fortinet') {
+        return `<div class="px-2 py-1 border border-white/40 bg-white text-black font-mono text-[9px] font-bold tracking-wider">FORTINET • NSE 3</div>`;
+      }
+      if (style === 'aws') {
+        return `<div class="px-2 py-1 border border-white/40 bg-white text-black font-mono text-[9px] font-bold tracking-wider">AWS CERTIFIED</div>`;
+      }
+      if (style === 'gemini') {
+        return `<div class="px-2 py-1 border border-white/40 bg-white text-black font-mono text-[9px] font-bold tracking-wider">GOOGLE FOR EDUCATION</div>`;
+      }
+      if (style === 'digitalskola') {
+        return `<div class="px-2 py-1 border border-white/40 bg-white text-black font-mono text-[9px] font-bold tracking-wider">DIGITAL SKOLA • EXCELLENT</div>`;
+      }
+      return `<div class="px-2 py-1 border border-white/40 bg-white text-black font-mono text-[9px] font-bold tracking-wider">MERDEKA SIBER</div>`;
+    }
+
+    function buildCertificateSpecimenMarkup(cert) {
+      return `
+        <div class="w-full h-full bg-[#090909] p-4 flex flex-col justify-between relative select-none border-b border-[#242424] overflow-hidden">
+          <!-- Subtle diagonal security guilloche pattern -->
+          <div class="pointer-events-none absolute inset-0 opacity-[0.04]" style="background-image: repeating-linear-gradient(45deg, #ffffff 0, #ffffff 1px, transparent 0, transparent 12px);"></div>
+
+          <!-- Architectural double border frame -->
+          <div class="pointer-events-none absolute inset-2 border border-white/15 rounded-lg"></div>
+          <span class="pointer-events-none absolute top-2 left-2 w-2.5 h-2.5 border-t-2 border-l-2 border-white/60"></span>
+          <span class="pointer-events-none absolute top-2 right-2 w-2.5 h-2.5 border-t-2 border-r-2 border-white/60"></span>
+          <span class="pointer-events-none absolute bottom-2 left-2 w-2.5 h-2.5 border-b-2 border-l-2 border-white/60"></span>
+          <span class="pointer-events-none absolute bottom-2 right-2 w-2.5 h-2.5 border-b-2 border-r-2 border-white/60"></span>
+
+          <!-- Top Issuer Crest & Document Header -->
+          <div class="relative z-10 flex items-center justify-between gap-2 pt-0.5 px-1">
+            ${getIssuerCrestBadge(cert.specimenStyle)}
+            <span class="font-mono text-[8.5px] tracking-widest text-neutral-400 uppercase">OFFICIAL CERTIFICATE</span>
+          </div>
+
+          <!-- Center Recipient & Title -->
+          <div class="relative z-10 my-auto py-1.5 text-center space-y-1 px-2">
+            <p class="font-mono text-[8px] tracking-[0.2em] text-neutral-500 uppercase">THIS CERTIFIES THAT</p>
+            <p class="text-xs sm:text-sm font-extrabold tracking-tight text-white uppercase">Alfan Mahardhika Yuda Prajakusuma</p>
+            <div class="w-16 h-[1px] bg-white/30 mx-auto my-1"></div>
+            <p class="font-serif italic text-base sm:text-lg text-neutral-200 leading-tight line-clamp-2">${cert.title}</p>
+          </div>
+
+          <!-- Bottom Signature & Seal Footer -->
+          <div class="relative z-10 flex items-end justify-between gap-2 pt-1.5 px-1 border-t border-white/10 font-mono text-[8.5px]">
+            <div class="text-left min-w-0">
+              <p class="text-neutral-300 truncate">${cert.signatory || cert.issuer}</p>
+              <p class="text-neutral-500 truncate">${cert.dateText}</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <span class="inline-flex items-center justify-center w-5 h-5 rounded-full border border-white/40 text-[7px] text-white font-bold">✓</span>
+              <span class="text-neutral-300">${cert.credentialId}</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function handleCertImageFallback(imgElement, certId) {
+      const cert = CERTIFICATES_DATA.find((c) => c.id === certId);
+      if (!cert) return;
+
+      // Step 1: If assets/certificates/<fileName> failed, try root folder <fileName> once
+      if (!imgElement.dataset.triedRoot && cert.fileName && imgElement.getAttribute('src') !== cert.fileName) {
+        imgElement.dataset.triedRoot = 'true';
+        imgElement.src = cert.fileName;
+        return;
+      }
+
+      // Step 2: Render authentic bespoke monochrome certificate graphic
+      const parent = imgElement.parentElement;
+      if (!parent) return;
+      parent.innerHTML = `
+        ${buildCertificateSpecimenMarkup(cert)}
+        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-colors flex items-center justify-center opacity-0 group-hover:opacity-100">
+          <span class="rounded-lg bg-white text-black font-mono text-[11px] font-semibold px-3 py-1.5 shadow-lg">
+            Perbesar Visual
+          </span>
+        </div>
+      `;
+    }
+
+    function buildCertificateVisualMarkup(cert) {
+      if (cert.imageUrl) {
+        return `<img src="${cert.imageUrl}" alt="${cert.title}" onerror="handleCertImageFallback(this, '${cert.id}')" class="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.02]" />`;
+      }
+      return buildCertificateSpecimenMarkup(cert);
+    }
+
+    function renderCertificatesGallery() {
+      const grid = document.getElementById('certificatesVisualGrid');
+      const emptyState = document.getElementById('certEmptyState');
+      if (!grid) return;
+
+      const filtered = CERTIFICATES_DATA.filter((cert) => {
+        const matchesCat = currentCertFilter === 'all' || cert.category === currentCertFilter;
+        const q = currentCertQuery.toLowerCase();
+        const matchesSearch =
+          !q ||
+          cert.title.toLowerCase().includes(q) ||
+          cert.issuer.toLowerCase().includes(q) ||
+          cert.credentialId.toLowerCase().includes(q);
+        return matchesCat && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        if (emptyState) emptyState.classList.remove('hidden');
+        return;
+      }
+
+      if (emptyState) emptyState.classList.add('hidden');
+      grid.innerHTML = filtered
+        .map(
+          (cert) => `
+          <article class="mono-card rounded-2xl overflow-hidden flex flex-col justify-between">
+            <!-- 16:10 Landscape Certificate Visual Frame -->
+            <div
+              onclick="openCertLightbox('${cert.id}')"
+              class="aspect-[16/10] w-full bg-[#050505] relative overflow-hidden cursor-pointer group"
+            >
+              ${buildCertificateVisualMarkup(cert)}
+              <div class="absolute inset-0 bg-black/0 group-hover:bg-black/35 transition-colors flex items-center justify-center opacity-0 group-hover:opacity-100">
+                <span class="rounded-lg bg-white text-black font-mono text-[11px] font-semibold px-3 py-1.5 shadow-lg">
+                  Perbesar Visual
+                </span>
+              </div>
+            </div>
+
+            <!-- Certificate Details -->
+            <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2 font-mono text-[10px] text-neutral-400">
+                  <span>${cert.categoryLabel}</span>
+                  <span class="truncate max-w-[140px]">${cert.dateText}</span>
+                </div>
+
+                <h3 class="text-sm sm:text-base font-bold text-white leading-snug line-clamp-2">
+                  ${cert.title}
+                </h3>
+
+                <p class="text-xs text-neutral-400 line-clamp-1">${cert.issuer}</p>
+              </div>
+
+              <div class="pt-3 border-t border-[#242424] flex items-center justify-between gap-2">
+                <button
+                  type="button"
+                  onclick="copyToClipboard('${cert.credentialId}', 'ID Sertifikat disalin: ${cert.credentialId}')"
+                  class="font-mono text-[11px] text-neutral-300 hover:text-white truncate text-left"
+                  title="Klik untuk menyalin ID: ${cert.credentialId}"
+                >
+                  ID: ${cert.credentialId}
+                </button>
+
+                <button
+                  type="button"
+                  onclick="openCertLightbox('${cert.id}')"
+                  class="font-mono text-[11px] text-neutral-400 hover:text-white transition-colors shrink-0"
+                >
+                  Perbesar ↗
+                </button>
+              </div>
+            </div>
+          </article>
+        `
+        )
+        .join('');
+    }
+
+    document.querySelectorAll('.cert-filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.cert-filter-btn').forEach((b) => {
+          b.classList.remove('bg-white', 'text-black', 'font-semibold');
+          b.classList.add('text-neutral-400');
+        });
+        btn.classList.add('bg-white', 'text-black', 'font-semibold');
+        btn.classList.remove('text-neutral-400');
+
+        currentCertFilter = btn.getAttribute('data-cert-filter');
+        renderCertificatesGallery();
+      });
+    });
+
+    const certSearchInput = document.getElementById('certSearchInput');
+    if (certSearchInput) {
+      certSearchInput.addEventListener('input', (e) => {
+        currentCertQuery = e.target.value.trim();
+        renderCertificatesGallery();
+      });
+    }
+
+    function openCertLightbox(certId) {
+      const cert = CERTIFICATES_DATA.find((c) => c.id === certId);
+      if (!cert) return;
+
+      document.getElementById('lbCategory').textContent = cert.categoryLabel;
+      document.getElementById('lbTitle').textContent = cert.title;
+      document.getElementById('lbIssuer').textContent = cert.issuer;
+      document.getElementById('lbMeta').textContent = `${cert.credentialId} • ${cert.dateText}`;
+
+      const verifyBtn = document.getElementById('lbVerifyBtn');
+      if (cert.verifyUrl) {
+        verifyBtn.href = cert.verifyUrl;
+        verifyBtn.classList.remove('hidden');
+      } else {
+        verifyBtn.classList.add('hidden');
+      }
+
+      const container = document.getElementById('lbVisualContainer');
+      if (cert.imageUrl) {
+        container.innerHTML = `<img src="${cert.imageUrl}" alt="${cert.title}" class="w-full max-h-[65vh] object-contain" />`;
+        const imgEl = container.querySelector('img');
+        if (imgEl) {
+          imgEl.onerror = function () {
+            if (!this.dataset.triedRoot && cert.fileName && this.getAttribute('src') !== cert.fileName) {
+              this.dataset.triedRoot = 'true';
+              this.src = cert.fileName;
+              return;
+            }
+            container.innerHTML = `<div class="w-full aspect-[16/10]">${buildCertificateSpecimenMarkup(cert)}</div>`;
+          };
+        }
+      } else {
+        container.innerHTML = `<div class="w-full aspect-[16/10]">${buildCertificateSpecimenMarkup(cert)}</div>`;
+      }
+
+      const modal = document.getElementById('certLightboxModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCertLightbox() {
+      const modal = document.getElementById('certLightboxModal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    const certLightboxModal = document.getElementById('certLightboxModal');
+    if (certLightboxModal) {
+      certLightboxModal.addEventListener('click', (e) => {
+        if (e.target.id === 'certLightboxModal') closeCertLightbox();
+      });
+    }
+
+    // ==========================================================================
+    // 6. CLIPBOARD, TOAST, MOBILE MENU & LOCAL PROFILE PHOTO HANDLERS
+    // ==========================================================================
+    let toastTimeoutId = null;
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toastMessage');
+      if (!toast || !toastMsg) return;
+
+      toastMsg.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      if (toastTimeoutId) clearTimeout(toastTimeoutId);
+      toastTimeoutId = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2800);
+    }
+
+    function copyToClipboard(text, message) {
+      try {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = text;
+        tempInput.setAttribute('readonly', '');
+        tempInput.style.position = 'fixed';
+        tempInput.style.left = '-9999px';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showToast(message || `Disalin: ${text}`);
+      } catch (err) {
+        showToast(`Gagal menyalin otomatis: ${text}`);
+      }
+    }
+
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+    }
+
+    const localPhotoInput = document.getElementById('localPhotoInput');
+    if (localPhotoInput) {
+      localPhotoInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const imgEl = document.getElementById('profileImagePreview');
+        const placeholderEl = document.getElementById('portraitPlaceholder');
+        if (imgEl && placeholderEl) {
+          imgEl.src = URL.createObjectURL(file);
+          imgEl.classList.remove('hidden');
+          placeholderEl.classList.add('hidden');
+          saveMediaBlobToDB('profile:avatar', file);
+          showToast('Foto profil lokal berhasil dimuat & disimpan.');
+        }
+      });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeProjectModal();
+        closeCertLightbox();
+      }
+    });
+
+    // ==========================================================================
+    // 7. INITIALIZE PORTFOLIO VIEWS & RESTORE SAVED MEDIA
+    // ==========================================================================
+    async function initPortfolio() {
+      renderHomeFeaturedProjects();
+      renderAllProjects();
+      renderDigitalBadges();
+      renderCertificatesGallery();
+
+      await hydrateSavedMediaFromDB();
+      renderDigitalBadges();
+      renderCertificatesGallery();
+
+      try {
+        const db = await openMediaDB();
+        const tx = db.transaction(MEDIA_STORE_NAME, 'readonly');
+        const req = tx.objectStore(MEDIA_STORE_NAME).get('profile:avatar');
+        req.onsuccess = () => {
+          if (req.result) {
+            const imgEl = document.getElementById('profileImagePreview');
+            const placeholderEl = document.getElementById('portraitPlaceholder');
+            if (imgEl && placeholderEl) {
+              imgEl.src = URL.createObjectURL(req.result);
+              imgEl.classList.remove('hidden');
+              placeholderEl.classList.add('hidden');
+            }
+          }
+        };
+      } catch (err) {
+        // Ignore IndexedDB error in restricted preview contexts
+      }
+
+      const initialRoute = window.location.hash.replace('#', '') || 'home';
+      navigateTo(initialRoute);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initPortfolio);
+    } else {
+      initPortfolio();
+    }
+  </script>
+</body>
+</html>
